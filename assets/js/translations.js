@@ -5,7 +5,7 @@
 const translations = {
   es: {
     meta: {
-      title: "Automatización de procesos y software a medida | nandoc.dev",
+      title: "Automatización de reservas y procesos operativos | nandoc.dev",
       description: "Automatización de reservas y procesos operativos para negocios de servicios en Panamá. Sistemas internos e integraciones sin complejidad innecesaria.",
       keywords: "automatización de procesos, desarrollo web a medida, software empresarial, integración de sistemas, dashboards, digitalización",
       og_title: "Automatización de reservas y procesos operativos",
@@ -219,7 +219,7 @@ const translations = {
   },
   en: {
     meta: {
-      title: "Business Process Automation & Custom Software | nandoc.dev",
+      title: "Booking & Business Operations Automation | nandoc.dev",
       description: "Booking and operations automation for service businesses in Panama. Internal tools and integrations without unnecessary complexity.",
       keywords: "process automation, custom software development, business software, systems integration, dashboards, operational digitization",
       og_title: "Booking & Business Operations Automation",

@@ -1693,3 +1693,78 @@ h3.benefit-title {
 .form-error[hidden] { display: none; }
 @media (max-width: 860px) { .lead-layout { grid-template-columns: 1fr; gap: 32px; } }
 @media (max-width: 480px) { .lead-form { padding: 20px 16px; } }
+
+
+/* ─── Mobile overflow fixes: navbar and hero ───────────────── */
+@media (max-width: 600px) {
+  .container {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+
+  .nav-inner {
+    gap: 8px;
+    min-width: 0;
+  }
+
+  .nav-logo {
+    min-width: 0;
+    gap: 6px;
+    font-size: 13px;
+    letter-spacing: -0.04em;
+  }
+
+  .nav-logo-mark {
+    width: 22px;
+    height: 22px;
+  }
+
+  .nav-cta {
+    flex: 0 0 auto;
+    gap: 6px;
+  }
+
+  .nav-cta .btn {
+    padding: 7px 9px;
+    font-size: 12px;
+  }
+
+  .hero-inner,
+  .hero-inner > * {
+    min-width: 0;
+  }
+
+  .hero-headline {
+    font-size: clamp(30px, 8vw, 40px);
+    overflow-wrap: break-word;
+  }
+
+  .hero-eyebrow {
+    max-width: 100%;
+    flex-wrap: wrap;
+    overflow-wrap: anywhere;
+  }
+
+  .hero-social-proof {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .proof-item,
+  .proof-label,
+  .proof-num {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+}
+
+@media (max-width: 360px) {
+  .theme-toggle-btn {
+    display: none;
+  }
+
+  .nav-cta .btn {
+    padding-left: 8px;
+    padding-right: 8px;
+  }
+}

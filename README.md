@@ -56,7 +56,7 @@ Los CTAs separan:
 
 El sitio se publica como página estática en GitHub Pages desde la raíz del repositorio.
 
- 
+
 ## Captación comercial
 
 - El formulario de diagnóstico prepara un mensaje de WhatsApp; no envía ni almacena datos en un backend.

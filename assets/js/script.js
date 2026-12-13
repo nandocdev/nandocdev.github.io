@@ -320,7 +320,62 @@ const initThemeToggle = () => {
   }
 };
 
+
+const initLeadForm = () => {
+  const form = document.getElementById('lead-form');
+  const errorNode = document.getElementById('lead-form-error');
+  if (!form) return;
+
+  form.addEventListener('submit', (event) => {
+    event.preventDefault();
+    if (errorNode) errorNode.hidden = true;
+    if (!form.reportValidity()) return;
+
+    const values = new FormData(form);
+    const labels = {
+      business: 'Negocio',
+      country: 'País',
+      sector: 'Tipo de negocio',
+      process: 'Proceso a mejorar',
+      problem: 'Problema actual',
+      tools: 'Herramientas actuales'
+    };
+    const fields = ['business', 'country', 'sector', 'process', 'problem', 'tools'];
+    const lines = fields
+      .filter((key) => String(values.get(key) || '').trim())
+      .map((key) => `${labels[key]}: ${String(values.get(key)).trim()}`);
+
+    const message = [
+      'Hola Fernando, quiero conversar sobre una mejora para mi negocio.',
+      '',
+      ...lines,
+      '',
+      '¿Podemos coordinar un diagnóstico inicial?'
+    ].join('\\n');
+
+    const url = buildWhatsAppUrl(message);
+    if (!url || url === DEFAULT_WHATSAPP_HREF) {
+      if (errorNode) errorNode.hidden = false;
+      return;
+    }
+
+    const navigateToWhatsApp = () => window.location.assign(url);
+    if (typeof window.gtag === 'function') {
+      window.gtag('event', 'lead_whatsapp_open', {
+        lead_type: 'diagnostic_form',
+        sector: String(values.get('sector') || ''),
+        process: String(values.get('process') || ''),
+        event_callback: navigateToWhatsApp,
+        event_timeout: 1200
+      });
+    } else {
+      navigateToWhatsApp();
+    }
+  });
+};
+
 hydrateWhatsAppLinks();
+initLeadForm();
 trackCtaClicks();
 trackSectionViews();
 trackScrollDepth();

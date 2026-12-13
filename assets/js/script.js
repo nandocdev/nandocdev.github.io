@@ -364,18 +364,16 @@ const initLeadForm = () => {
       return;
     }
 
-    const navigateToWhatsApp = () => window.location.assign(url);
     if (typeof window.gtag === 'function') {
       window.gtag('event', 'lead_whatsapp_open', {
         lead_type: 'diagnostic_form',
         sector: getValue('sector'),
         process: getValue('process'),
-        event_callback: navigateToWhatsApp,
-        event_timeout: 1200
+        transport_type: 'beacon'
       });
-    } else {
-      navigateToWhatsApp();
     }
+
+    window.location.assign(url);
   });
 };
 

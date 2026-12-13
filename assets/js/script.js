@@ -332,25 +332,30 @@ const initLeadForm = () => {
     if (!form.reportValidity()) return;
 
     const values = new FormData(form);
-    const labels = {
-      business: 'Negocio',
-      country: 'País',
-      sector: 'Tipo de negocio',
-      process: 'Proceso a mejorar',
-      problem: 'Problema actual',
-      tools: 'Herramientas actuales'
-    };
+    const labels = currentLang === 'en'
+      ? { business: 'Business', country: 'Country', sector: 'Business type', process: 'Process to improve', problem: 'Current problem', tools: 'Current tools' }
+      : { business: 'Negocio', country: 'País', sector: 'Tipo de negocio', process: 'Proceso a mejorar', problem: 'Problema actual', tools: 'Herramientas actuales' };
     const fields = ['business', 'country', 'sector', 'process', 'problem', 'tools'];
+    const getValue = (key) => {
+      const control = form.elements.namedItem(key);
+      if (control instanceof HTMLSelectElement) {
+        return control.selectedOptions[0]?.textContent.trim() || '';
+      }
+      return String(values.get(key) || '').trim();
+    };
     const lines = fields
-      .filter((key) => String(values.get(key) || '').trim())
-      .map((key) => `${labels[key]}: ${String(values.get(key)).trim()}`);
+      .map((key) => ({ key, value: getValue(key) }))
+      .filter(({ value }) => value)
+      .map(({ key, value }) => `${labels[key]}: ${value}`);
 
     const message = [
-      'Hola Fernando, quiero conversar sobre una mejora para mi negocio.',
+      currentLang === 'en'
+        ? 'Hi Fernando, I would like to discuss improving a process in my business.'
+        : 'Hola Fernando, quiero conversar sobre una mejora para mi negocio.',
       '',
       ...lines,
       '',
-      '¿Podemos coordinar un diagnóstico inicial?'
+      currentLang === 'en' ? 'Can we schedule an initial assessment?' : '¿Podemos coordinar un diagnóstico inicial?'
     ].join('\n');
 
     const url = buildWhatsAppUrl(message);
@@ -363,8 +368,8 @@ const initLeadForm = () => {
     if (typeof window.gtag === 'function') {
       window.gtag('event', 'lead_whatsapp_open', {
         lead_type: 'diagnostic_form',
-        sector: String(values.get('sector') || ''),
-        process: String(values.get('process') || ''),
+        sector: getValue('sector'),
+        process: getValue('process'),
         event_callback: navigateToWhatsApp,
         event_timeout: 1200
       });

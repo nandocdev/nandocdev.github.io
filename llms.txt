@@ -5,6 +5,11 @@
 ## Overview
 nandoc.dev is operated by Fernando Castillo Valdés, a back-end engineer and automation specialist with 10+ years of production software experience. The practice focuses on eliminating operational bottlenecks, replacing disorganized spreadsheets and paper workflows with reliable web platforms, automated approval queues, and central operational dashboards.
 
+## Focus
+- Primary market: service businesses and operational teams in Panama.
+- Lead intake: a diagnostic form prepares a WhatsApp message; the static site does not store submissions.
+- Reasy is an independent SaaS product in development, not a client case study.
+
 ## Core Services
 - **Business Process Automation**: Connecting sales, operations, inventory, and accounting through automated workflows.
 - **Custom Internal Tools & Portals**: Purpose-built web applications, multi-role access controls, audit logs, and approval systems.

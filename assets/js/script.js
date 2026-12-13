@@ -351,7 +351,7 @@ const initLeadForm = () => {
       ...lines,
       '',
       '¿Podemos coordinar un diagnóstico inicial?'
-    ].join('\\n');
+    ].join('\n');
 
     const url = buildWhatsAppUrl(message);
     if (!url || url === DEFAULT_WHATSAPP_HREF) {

@@ -55,3 +55,10 @@ Los CTAs separan:
 ## Deploy
 
 El sitio se publica como página estática en GitHub Pages desde la raíz del repositorio.
+
+
+## Captación comercial
+
+- El formulario de diagnóstico prepara un mensaje de WhatsApp; no envía ni almacena datos en un backend.
+- Los eventos GA4 incluyen clics de CTA, apertura de WhatsApp desde el formulario, vistas de secciones y profundidad de scroll.
+- Reasy se muestra explícitamente como producto propio en desarrollo, no como caso de éxito de cliente.

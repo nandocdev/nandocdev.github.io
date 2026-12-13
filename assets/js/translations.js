@@ -5,14 +5,14 @@
 const translations = {
   es: {
     meta: {
-      title: "Automatización de procesos y software a medida | nandoc.dev",
-      description: "Automatización de procesos y software a medida para operaciones que necesitan menos retrabajo, mejor trazabilidad y más visibilidad.",
+      title: "Automatización de reservas y procesos operativos | nandoc.dev",
+      description: "Automatización de reservas y procesos operativos para negocios de servicios en Panamá. Sistemas internos e integraciones sin complejidad innecesaria.",
       keywords: "automatización de procesos, desarrollo web a medida, software empresarial, integración de sistemas, dashboards, digitalización",
-      og_title: "Automatización de procesos y software a medida",
-      og_description: "Sistemas internos, integraciones y flujos automatizados para reducir errores y dar visibilidad real a tu operación.",
+      og_title: "Automatización de reservas y procesos operativos",
+      og_description: "Reservas, procesos internos e integraciones para reducir trabajo manual y ordenar la operación de negocios de servicios.",
       og_locale: "es_PA",
-      twitter_title: "Automatización de procesos y software a medida",
-      twitter_description: "Automatiza procesos críticos, centraliza información y reduce retrabajo con sistemas hechos para tu operación."
+      twitter_title: "Automatización de reservas y procesos operativos",
+      twitter_description: "Ordena reservas y procesos administrativos con sistemas diseñados para la operación real de tu negocio."
     },
     whatsapp: {
       default_message: "Hola Fernando, me gustaría automatizar un proceso en mi negocio. ¿Podemos hablar?",
@@ -21,6 +21,7 @@ const translations = {
     nav: {
       solution: "Solución",
       cases: "Casos de uso",
+      projects: "Proyectos",
       differentiator: "Diferenciador",
       process: "Proceso",
       cta: "Escríbeme",
@@ -30,10 +31,10 @@ const translations = {
     },
     hero: {
       eyebrow: "Software que resuelve problemas reales",
-      headline_html: "Potencia tu negocio con tecnología que <em>sí genera resultados</em>",
-      sub: "Automatiza procesos, reduce errores y ahorra tiempo con soluciones web construidas exactamente para tu operación.",
+      headline_html: "Automatiza el trabajo que <em>frena tu negocio</em>",
+      sub: "Reservas, procesos administrativos e integraciones para negocios de servicios y equipos operativos en Panamá.",
       cta_primary: "Escríbeme por WhatsApp",
-      cta_secondary: "Ver cómo funciona",
+      cta_secondary: "Solicitar diagnóstico",
       proof_1_num: "10+",
       proof_1_label: "años entregando software en producción",
       proof_2_num: "Operación crítica",
@@ -44,15 +45,16 @@ const translations = {
     dashboard: {
       note: "Ejemplo de tablero para una operación con aprobaciones, seguimiento y alertas.",
       tab: "operacion.centralizada",
-      kpi_1_label: "Respuesta",
-      kpi_1_delta: "menos espera en cotizaciones y aprobaciones",
+      kpi_1_label: "Ejemplo",
+      kpi_1_val: "Demo",
+      kpi_1_delta: "interfaz ilustrativa, no resultado de cliente",
       kpi_2_label: "Trazabilidad",
       kpi_2_val: "1 panel",
       kpi_2_delta: "pedidos, estados y responsables en un solo lugar",
       kpi_3_label: "Alertas",
       kpi_3_val: "Automáticas",
       kpi_3_delta: "sin perseguir tareas por WhatsApp o Excel",
-      chart_title: "Flujo operativo digitalizado — últimos 7 días",
+      chart_title: "Vista ilustrativa de actividad operativa",
       activity_1_html: "<strong>Cotización #248</strong> aprobada y enviada a operaciones",
       activity_2_html: "<strong>Cliente</strong> notificado y pedido asignado a bodega"
     },
@@ -135,6 +137,14 @@ const translations = {
       c6_tag2: "Permisos",
       c6_tag3: "Autoservicio"
     },
+    proyectos: {
+      tag: "Producto propio",
+      title: "Software en construcción, no promesas.",
+      sub: "Un vistazo a productos y trabajo técnico propio. El estado de cada proyecto se indica sin presentar demos como resultados de clientes.",
+      reasy_status: "En desarrollo",
+      reasy_desc: "Sistema de reservas para negocios de servicios: disponibilidad, citas y gestión desde un solo lugar. Producto propio en desarrollo; no se presenta como caso de cliente.",
+      reasy_link: "Ver proyecto en GitHub ↗"
+    },
     diferenciador: {
       tag: "Por qué no somos lo mismo",
       title_html: "Sin humo.<br>Sin microservicios<br>innecesarios.",
@@ -163,6 +173,38 @@ const translations = {
       s4_title: "Itera con datos",
       s4_desc: "Ajustamos con base en uso real, no en suposiciones de sala de reuniones. El producto mejora con la operación."
     },
+    diagnostico: {
+      tag: "Primer paso",
+      title: "Cuéntame dónde se atasca tu operación.",
+      sub: "Responde estas preguntas. Se preparará un mensaje con el contexto para iniciar la conversación por WhatsApp. No se almacena información en este sitio.",
+      point_1: "Sin formularios que terminan en una bandeja olvidada.",
+      point_2: "Sin prometer soluciones antes de entender el proceso.",
+      point_3: "Una conversación enfocada en el problema y su impacto.",
+      business_label: "Nombre del negocio",
+      business_placeholder: "Ej. Clínica / Barbería / Tienda",
+      country_label: "País",
+      country_placeholder: "Panamá",
+      sector_label: "Tipo de negocio",
+      select_placeholder: "Selecciona una opción",
+      sector_services: "Negocio de servicios (citas / reservas)",
+      sector_retail: "Comercio o distribución",
+      sector_professional: "Servicios profesionales",
+      sector_other: "Otro",
+      process_label: "¿Qué proceso quieres mejorar?",
+      process_bookings: "Reservas y citas",
+      process_admin: "Administración y tareas repetitivas",
+      process_sales: "Ventas, inventario o facturación",
+      process_integrations: "Integración entre sistemas",
+      process_other: "Otro proceso",
+      problem_label: "¿Qué está pasando hoy?",
+      problem_placeholder: "Describe el trabajo manual, error o cuello de botella...",
+      problem_hint: "Mínimo 20 caracteres. No incluyas contraseñas ni datos sensibles.",
+      tools_label: "¿Qué herramientas utilizas actualmente? (opcional)",
+      tools_placeholder: "Excel, WhatsApp, sistema contable...",
+      submit: "Preparar mensaje por WhatsApp",
+      privacy: "Al continuar, se abrirá WhatsApp con tus respuestas. Tú decides si envías el mensaje.",
+      error: "No se pudo preparar el mensaje. Revisa los campos e inténtalo otra vez."
+    },
     cta: {
       title_html: "Tu negocio no necesita más trabajo.<br>Necesita mejores sistemas.",
       sub: "Una conversación de 30 minutos puede identificar dónde estás perdiendo tiempo y dinero hoy.",
@@ -177,14 +219,14 @@ const translations = {
   },
   en: {
     meta: {
-      title: "Business Process Automation & Custom Software | nandoc.dev",
-      description: "Process automation and custom software for business operations that need less rework, better traceability, and real visibility.",
+      title: "Booking & Business Operations Automation | nandoc.dev",
+      description: "Booking and operations automation for service businesses in Panama. Internal tools and integrations without unnecessary complexity.",
       keywords: "process automation, custom software development, business software, systems integration, dashboards, operational digitization",
-      og_title: "Business Process Automation & Custom Software",
-      og_description: "Internal systems, integrations, and automated workflows to reduce errors and give your operation real visibility.",
+      og_title: "Booking & Business Operations Automation",
+      og_description: "Booking, internal workflows, and integrations that reduce manual work and bring order to service businesses.",
       og_locale: "en_US",
-      twitter_title: "Business Process Automation & Custom Software",
-      twitter_description: "Automate critical processes, centralize information, and eliminate rework with systems built for your operation."
+      twitter_title: "Booking & Business Operations Automation",
+      twitter_description: "Organize bookings and administrative workflows with software designed for real business operations."
     },
     whatsapp: {
       default_message: "Hi Fernando, I'd like to discuss automating a process in my business. Can we talk?",
@@ -193,6 +235,7 @@ const translations = {
     nav: {
       solution: "Solution",
       cases: "Use cases",
+      projects: "Projects",
       differentiator: "Why us",
       process: "Process",
       cta: "Message me",
@@ -202,10 +245,10 @@ const translations = {
     },
     hero: {
       eyebrow: "Software that solves real problems",
-      headline_html: "Empower your business with technology that <em>actually delivers results</em>",
-      sub: "Automate workflows, reduce errors, and save hours with custom web solutions engineered specifically for your operation.",
+      headline_html: "Automate the work that <em>slows your business down</em>",
+      sub: "Booking, administrative workflows, and integrations for service businesses and operational teams in Panama.",
       cta_primary: "Chat on WhatsApp",
-      cta_secondary: "See how it works",
+      cta_secondary: "Request a diagnosis",
       proof_1_num: "10+",
       proof_1_label: "years delivering software in production",
       proof_2_num: "Mission-critical",
@@ -216,15 +259,16 @@ const translations = {
     dashboard: {
       note: "Example dashboard for an operation managing approvals, tracking, and alerts.",
       tab: "centralized.operations",
-      kpi_1_label: "Response time",
-      kpi_1_delta: "faster turnaround on quotes and approvals",
+      kpi_1_label: "Example",
+      kpi_1_val: "Demo",
+      kpi_1_delta: "illustrative interface, not a client result",
       kpi_2_label: "Traceability",
       kpi_2_val: "1 panel",
       kpi_2_delta: "orders, statuses, and assignees in one place",
       kpi_3_label: "Alerts",
       kpi_3_val: "Automated",
       kpi_3_delta: "no more chasing tasks over WhatsApp or Excel",
-      chart_title: "Digitized operational workflow — last 7 days",
+      chart_title: "Illustrative operational activity view",
       activity_1_html: "<strong>Quote #248</strong> approved and dispatched to operations",
       activity_2_html: "<strong>Client</strong> notified and order assigned to warehouse"
     },
@@ -307,6 +351,14 @@ const translations = {
       c6_tag2: "Permissions",
       c6_tag3: "Self-service"
     },
+    proyectos: {
+      tag: "Own product",
+      title: "Software in progress, not promises.",
+      sub: "A look at independent products and technical work. Each project's status is explicit; demos are not presented as client results.",
+      reasy_status: "In development",
+      reasy_desc: "Booking software for service businesses: availability, appointments, and management in one place. An independent product in development, not a client case study.",
+      reasy_link: "View project on GitHub ↗"
+    },
     diferenciador: {
       tag: "Why we are different",
       title_html: "No fluff.<br>No unnecessary<br>microservices.",
@@ -334,6 +386,38 @@ const translations = {
       s3_desc: "Iterative milestones. Functional software in your hands in days, not months, for real user feedback.",
       s4_title: "Iterate with data",
       s4_desc: "We refine features based on real operational usage, not boardroom speculation. The software improves with use."
+    },
+    diagnostico: {
+      tag: "First step",
+      title: "Tell me where your operation gets stuck.",
+      sub: "Answer a few questions. A contextual message will be prepared to start a WhatsApp conversation. This website does not store your information.",
+      point_1: "No forms disappearing into an unattended inbox.",
+      point_2: "No solution promises before understanding the process.",
+      point_3: "A conversation focused on the problem and its impact.",
+      business_label: "Business name",
+      business_placeholder: "e.g. Clinic / Barbershop / Store",
+      country_label: "Country",
+      country_placeholder: "Panama",
+      sector_label: "Business type",
+      select_placeholder: "Choose an option",
+      sector_services: "Service business (appointments / bookings)",
+      sector_retail: "Retail or distribution",
+      sector_professional: "Professional services",
+      sector_other: "Other",
+      process_label: "Which process do you want to improve?",
+      process_bookings: "Bookings and appointments",
+      process_admin: "Administration and repetitive tasks",
+      process_sales: "Sales, inventory, or invoicing",
+      process_integrations: "System integrations",
+      process_other: "Another process",
+      problem_label: "What is happening today?",
+      problem_placeholder: "Describe the manual work, error, or bottleneck...",
+      problem_hint: "At least 20 characters. Do not include passwords or sensitive data.",
+      tools_label: "Which tools do you currently use? (optional)",
+      tools_placeholder: "Excel, WhatsApp, accounting software...",
+      submit: "Prepare WhatsApp message",
+      privacy: "Continuing opens WhatsApp with your answers. You decide whether to send the message.",
+      error: "Could not prepare the message. Check the fields and try again."
     },
     cta: {
       title_html: "Your business does not need more work.<br>It needs better systems.",

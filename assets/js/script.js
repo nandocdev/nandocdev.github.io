@@ -320,7 +320,65 @@ const initThemeToggle = () => {
   }
 };
 
+
+const initLeadForm = () => {
+  const form = document.getElementById('lead-form');
+  const errorNode = document.getElementById('lead-form-error');
+  if (!form) return;
+
+  form.addEventListener('submit', (event) => {
+    event.preventDefault();
+    if (errorNode) errorNode.hidden = true;
+    if (!form.reportValidity()) return;
+
+    const values = new FormData(form);
+    const labels = currentLang === 'en'
+      ? { business: 'Business', country: 'Country', sector: 'Business type', process: 'Process to improve', problem: 'Current problem', tools: 'Current tools' }
+      : { business: 'Negocio', country: 'País', sector: 'Tipo de negocio', process: 'Proceso a mejorar', problem: 'Problema actual', tools: 'Herramientas actuales' };
+    const fields = ['business', 'country', 'sector', 'process', 'problem', 'tools'];
+    const getValue = (key) => {
+      const control = form.elements.namedItem(key);
+      if (control instanceof HTMLSelectElement) {
+        return control.selectedOptions[0]?.textContent.trim() || '';
+      }
+      return String(values.get(key) || '').trim();
+    };
+    const lines = fields
+      .map((key) => ({ key, value: getValue(key) }))
+      .filter(({ value }) => value)
+      .map(({ key, value }) => `${labels[key]}: ${value}`);
+
+    const message = [
+      currentLang === 'en'
+        ? 'Hi Fernando, I would like to discuss improving a process in my business.'
+        : 'Hola Fernando, quiero conversar sobre una mejora para mi negocio.',
+      '',
+      ...lines,
+      '',
+      currentLang === 'en' ? 'Can we schedule an initial assessment?' : '¿Podemos coordinar un diagnóstico inicial?'
+    ].join('\n');
+
+    const url = buildWhatsAppUrl(message);
+    if (!url || url === DEFAULT_WHATSAPP_HREF) {
+      if (errorNode) errorNode.hidden = false;
+      return;
+    }
+
+    if (typeof window.gtag === 'function') {
+      window.gtag('event', 'lead_whatsapp_open', {
+        lead_type: 'diagnostic_form',
+        sector: getValue('sector'),
+        process: getValue('process'),
+        transport_type: 'beacon'
+      });
+    }
+
+    window.location.assign(url);
+  });
+};
+
 hydrateWhatsAppLinks();
+initLeadForm();
 trackCtaClicks();
 trackSectionViews();
 trackScrollDepth();

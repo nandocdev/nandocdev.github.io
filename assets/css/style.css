@@ -1647,3 +1647,49 @@ h3.benefit-title {
   opacity: 1;
   transform: translateY(0);
 }
+
+
+/* ─── Lead generation & project sections ─────────────────── */
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 20px;
+  margin-top: 36px;
+}
+.project-card {
+  background: var(--surface);
+  border: 1px solid var(--border-2);
+  border-radius: var(--radius-lg);
+  padding: 28px;
+  box-shadow: var(--shadow-sm);
+  transition: var(--transition);
+}
+.project-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); }
+.project-card-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 22px; }
+.project-status, .project-type {
+  display: inline-flex; align-items: center; border-radius: 999px; padding: 5px 10px;
+  font-family: var(--mono); font-size: 11px; font-weight: 700;
+}
+.project-status { color: var(--green); background: var(--green-dim); border: 1px solid var(--border-2); }
+.project-type { color: var(--text-3); background: var(--bg-3); border: 1px solid var(--border); }
+.project-link { display: inline-flex; margin-top: 22px; color: var(--green); font-weight: 700; text-decoration: none; }
+.project-link:hover { text-decoration: underline; }
+#diagnostico { background: var(--bg-2); }
+.lead-layout { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(320px, 1.1fr); align-items: start; gap: 52px; }
+.lead-points { display: grid; gap: 12px; margin-top: 28px; padding: 0; list-style: none; color: var(--text-2); font-size: 14px; }
+.lead-points li::before { content: "✓"; color: var(--green); font-weight: 800; margin-right: 10px; }
+.lead-form { display: grid; gap: 18px; padding: 28px; background: var(--surface); border: 1px solid var(--border-2); border-radius: var(--radius-lg); box-shadow: var(--shadow-lg); }
+.form-field { display: grid; gap: 7px; }
+.form-field label { color: var(--text-1); font-size: 13px; font-weight: 700; }
+.form-field input, .form-field select, .form-field textarea {
+  width: 100%; min-width: 0; padding: 12px 13px; border: 1px solid var(--border-2);
+  border-radius: var(--radius); background: var(--bg); color: var(--text-1); font: inherit; font-size: 14px;
+}
+.form-field textarea { resize: vertical; min-height: 112px; }
+.form-field input:focus, .form-field select:focus, .form-field textarea:focus { outline: 2px solid var(--green-glow); border-color: var(--green); }
+.form-field small, .form-privacy { color: var(--text-3); font-size: 11px; line-height: 1.5; }
+.lead-submit { width: 100%; white-space: normal; }
+.form-error { color: var(--accent-warn); font-size: 13px; }
+.form-error[hidden] { display: none; }
+@media (max-width: 860px) { .lead-layout { grid-template-columns: 1fr; gap: 32px; } }
+@media (max-width: 480px) { .lead-form { padding: 20px 16px; } }
